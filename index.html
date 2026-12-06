@@ -1880,6 +1880,48 @@ if (t === '警衛室') {
       'display:block;width:100%;height:auto;border-radius:8px;margin:10px 0;';
     $('desc').after(photo);
   }
+  showGreenRoofAudio(t);
+}
+// 五樓農藝薈綠屋頂：學生導覽音檔。把錄好的檔案命名為 green-roof.mp3，放在 index.html 同一個資料夾。
+const GREEN_ROOF_SCRIPT = [
+  ['zh-TW', '歡迎大家來到我們興德學生專屬的祕密花園，綠屋頂！'],
+  ['zh-TW', '這個地方位在我們學校建築物的頂樓，在六年前，學校師長在這裡開始創建了田園基地，'],
+  ['zh-TW', '每年增加不同的設施，讓屋頂田園慢慢有了規模，'],
+  ['zh-TW', '現在我們不僅可以在這裡學習、休息，也期待每年春季舉辦的農藝薈活動。'],
+  ['zh-TW', '綠屋頂面積雖小，但種滿各種不同的植物，吸引許多花鳥蝶蟲造訪、逗留；學校還建置許多節能、無汙染的能源設施，內涵可豐富的呢！'],
+  ['zh-TW', '看！前面是太陽能板，和學校的電力系統一起供應全校的用電，'],
+  ['zh-TW', '往後抬頭瞧瞧，可以見到風力發電機，所產生的電力，提供屋頂田園的照明使用，還有銀色的水塔是我們的雨撲滿，提供植栽澆灌。'],
+  ['zh-TW', '我們從大自然中學習，也從大自然中獲取天然能源，綠屋頂可說是一個綠能與教學兼具的興德花園。'],
+  ['zh-TW', '在這裡，你將會有許多新發現哦！'],
+  ['en-US', "Let's go!"]
+];
+function showGreenRoofAudio(t) {
+  document.getElementById('greenRoofAudio')?.remove();
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  if (!t.includes('農藝薈綠屋頂')) return;
+  const box = document.createElement('div');
+  box.id = 'greenRoofAudio';
+  box.style.cssText = 'margin:10px 0;padding:10px;border-radius:8px;background:#e8f1e4';
+  box.innerHTML = '<strong>🎧 學生導覽</strong>' +
+    '<audio controls preload="none" src="./green-roof.mp3" style="display:block;width:100%;margin:8px 0"></audio>' +
+    '<p class="note" style="display:none;margin:6px 0;font-size:14px">還沒找到 green-roof.mp3，請先用下方語音朗讀。</p>' +
+    '<button type="button">🔊 語音朗讀（尚無錄音時使用）</button>' +
+    '<details style="margin-top:8px"><summary>文字稿</summary><p style="white-space:pre-line;margin:6px 0"></p></details>';
+  const audio = box.querySelector('audio'), note = box.querySelector('.note'), btn = box.querySelector('button');
+  box.querySelector('details p').textContent = GREEN_ROOF_SCRIPT.map(s => s[1]).join('\n');
+  audio.onerror = () => { audio.style.display = 'none'; note.style.display = 'block'; };
+  audio.onplay = () => { if (window.speechSynthesis) speechSynthesis.cancel(); };
+  btn.onclick = () => {
+    if (!window.speechSynthesis) { btn.textContent = '這個瀏覽器不支援語音朗讀'; return; }
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    audio.pause();
+    for (const [lang, text] of GREEN_ROOF_SCRIPT) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang; u.pitch = 1.5; u.rate = 0.9;
+      speechSynthesis.speak(u);
+    }
+  };
+  $('english').after(box);
 }
 function selectStop(i){let [n,d,e,x,z,y,f]=stops[i];floor=f;$('level').value=f;focus=[x*.70,z*.7,y];zoom=1.48;yaw=.16;selection=['陶蛙園生態池','農藝薈綠屋頂','圖書室'][i];info(n,d,e);draw()}
 // 右側按鈕依參觀順序排列，點選時連到原本的站點。
