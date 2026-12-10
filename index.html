@@ -1093,9 +1093,11 @@ if(floor!==0){face([[-57,-40,-1],[57,-40,-1],[57,42,-1],[-57,42,-1]],'#e7e2c9');
   label(name, poleX, poleZ, 1.4);
 } 
 }for(let x of [-17,20])box(x,-17,0,x+14,-13,1,'#96b87e')}
-for(let f=0;f<=Math.min(5,floor);f++){if(f===0&&floor!==0)continue;if (f >= 1 && f <= 4) {
+for(let f=0;f<=Math.min(5,floor);f++){if(f===0&&floor!==0)continue;if (f >= 0 && f <= 4) {
   // 四維樓二至四樓共用隔間；一樓末段分成創課坊與健康中心。
-  const boundaries = f === 1 ? [0, 2, 4, 5, 6, 7] : [0, 2, 4, 5, 7];
+  const boundaries = f === 0 ? [0, 4, 5, 7]
+  : f === 1 ? [0, 2, 4, 5, 6, 7]
+  : [0, 2, 4, 5, 7];
   const roomDepth = (30 - (-21)) / 7;
   for (const [i, name] of si[f].entries()) {
     const front = -21 + boundaries[i] * roomDepth;
