@@ -183,6 +183,29 @@ function positionPlaygroundCorner(room, defaultColor) {
 
   return defaultColor;
 }
+// @ 2026 M³ Studio🌱 — 陶蛙園與洗手臺前方
+function drawMarinaMark(){
+  const [cx,cy]=project(44,32.6,-.96);
+  const a=Math.cos(yaw),b=Math.sin(yaw);
+  const alongX=Math.abs(a)>=Math.abs(b);
+  const slope=Math.sin(tilt)*(alongX?b/a:-a/b);
+  const size=Math.min(25,scale*(alongX?2.12:1.8));
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.atan(slope));
+  ctx.globalAlpha=.78;ctx.fillStyle='#214f42';
+  ctx.font='italic 600 '+size+'px Georgia,serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const text='@ 2026 M³ Studio';
+  ctx.fillText(text,-size*.59,0);
+  ctx.translate(ctx.measureText(text).width/2+.07*size,0);ctx.scale(size,size);
+  ctx.lineWidth=.09;ctx.lineCap='round';ctx.strokeStyle='#327339';
+  ctx.beginPath();ctx.moveTo(.02,.38);ctx.quadraticCurveTo(.14,.12,0,-.04);ctx.stroke();
+  for(const d of [-1,1]){
+    ctx.save();ctx.scale(d,1);ctx.rotate(d===1?-.26:.12);
+    ctx.fillStyle=d===1?'#589923':'#28763c';ctx.beginPath();ctx.moveTo(0,0);
+    ctx.quadraticCurveTo(.04,-.4,.57,-.31);ctx.quadraticCurveTo(.49,.09,0,0);ctx.fill();ctx.restore();
+  }
+  ctx.restore();
+}
 function draw(){let r=canvas.getBoundingClientRect();w=r.width;h=r.height;let px=Math.min(devicePixelRatio,2);canvas.width=w*px;canvas.height=h*px;ctx.scale(px,px);scale=Math.min(w/143,h/101)*zoom;polys=[];labels=[];hits=[];
 if(floor!==0){face([[-57,-40,-1],[57,-40,-1],[57,42,-1],[-57,42,-1]],'#e7e2c9');{
   // 把球線畫在同一張地面圖上，旋轉時仍會貼齊球場。
@@ -1784,7 +1807,7 @@ drawReadingMascots();
 if (floor >= 1 && floor <= 4) {
   label('電梯', -37, -24, floor * 5 + 0.3);
 }
-polys.sort((a,b)=>(a.color==='#e7e2c9'?-1:b.color==='#e7e2c9'?1:a.d-b.d));for(let p of polys){if(p.paint){p.paint();hits.push(p);continue}ctx.beginPath();p.pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=p.color;ctx.fill();ctx.strokeStyle='#48645566';ctx.lineWidth=.75;ctx.stroke();if(p.name)hits.push(p)}
+polys.sort((a,b)=>(a.color==='#e7e2c9'?-1:b.color==='#e7e2c9'?1:a.d-b.d));for(let p of polys){if(p.paint){p.paint();hits.push(p);continue}ctx.beginPath();p.pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=p.color;ctx.fill();ctx.strokeStyle='#48645566';ctx.lineWidth=.75;ctx.stroke();if(p.name)hits.push(p);if(p.color==="#e7e2c9")drawMarinaMark()}
 const active=selection?hits.filter(p=>p.name===selection):[];
 const clearFocus=document.getElementById('clearFocus');
 if(clearFocus){
@@ -2747,6 +2770,147 @@ setCampusLanguage('zh');
   render();
 })();
 
+</script>
+<style>
+#ecoOpen{background:#daef9e;color:#183e34;font-weight:700;border:0}
+header{flex-wrap:wrap;gap:9px}
+#eco{width:min(940px,96vw);max-width:96vw;max-height:94dvh;padding:0;background:#fffdf5;color:#143f39;border-radius:20px}
+#eco::backdrop{background:#082c29ba}
+#eco *{box-sizing:border-box}
+#eco .top,#eco footer,#eco .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#eco .top{background:#16483e;color:white;padding:14px 20px}
+#eco strong{margin-right:auto;font-size:19px}
+#eco button{font-size:15px;min-height:38px}
+#eco .wrap{display:grid;grid-template-columns:196px minmax(0,1fr)}
+#eco nav{background:#edf2e6;padding:15px 10px}
+#eco nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px 8px;margin:2px 0}
+#eco nav span{font:12px monospace;margin-right:9px;opacity:.8}
+#eco nav button:hover,#eco button[aria-pressed=true],#ecoMap{background:#19614f;color:white}
+#eco article{padding:18px 22px}
+#eco h2{font-size:23px;margin:0 0 12px}
+#eco canvas{position:static;display:block;width:100%;height:auto;border-radius:13px;cursor:default;touch-action:auto}
+#eco .tools{margin-top:12px}
+#eco p{margin:12px 0;line-height:1.6}
+#eco footer{justify-content:space-between;border-top:1px solid #cbd9c8;padding-top:12px}
+#eco small{color:#536e60;font-size:13px;flex:1}
+#eco button:focus-visible{outline:3px solid #edab32}
+@media(max-width:720px){#eco .wrap{display:block}#eco nav{display:flex;flex-wrap:wrap;padding:6px;gap:4px}#eco nav button{width:auto;font-size:13px;margin:0;padding:5px 7px;min-height:33px}#eco nav span{display:none}#eco article{padding:12px}#eco .top{padding:9px}#eco strong{font-size:16px}#eco button{padding:6px 9px;font-size:14px}#eco p{font-size:15px}#eco h2{font-size:19px}}
+</style>
+<dialog id="eco" aria-labelledby="ecoTitle">
+<div class="top"><strong id="ecoTitle"></strong><button id="ecoLang"></button><button id="ecoClose">✕</button></div>
+<div class="wrap"><nav id="ecoList"></nav><article><h2 id="ecoName"></h2>
+<canvas id="ecoArt" width="1440" height="660" role="img"></canvas>
+<div class="tools" id="ecoTools"></div><p id="ecoDesc" aria-live="polite"></p>
+<footer><small id="ecoNote"></small><button id="ecoMap"></button></footer></article></div></dialog>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),dlg=el('eco'),op=document.createElement('button');
+op.id='ecoOpen';el('campusLanguages').after(op);
+const L=(a,b)=>guideLanguage==='en'?b:a;
+const topics=[
+['太陽能板','Solar panels','太陽能板','觀察光點從太陽能板流向農藝薈。切換成陰天，看看發電示意有什麼變化。','Follow the dots from the solar panels to the farm. How does cloud cover affect the flow of electricity?','晴天|陰天','Sunny sky|Cloudy sky'],
+['風力發電機','Wind turbine','農藝薈綠屋頂','風吹動葉片，發電機把轉動的能量轉成電能，供屋頂花園照明。試著改變風速，觀察燈光。','Wind turns the blades. A generator converts that motion into electricity for the garden lights. Change the wind speed and watch the lamp.','微風|強風','Light wind|Strong wind'],
+['雨撲滿','Rainwater tank','農藝薈綠屋頂','雨水從屋頂沿著水管流入雨撲滿。按「澆灌」讓儲存的雨水流到菜圃，再按「集雨」補充水量。','Rain runs off the roof into the tank. Choose Water plants to irrigate the garden, then Collect rain to refill the tank.','集雨|澆灌','Collect rain|Water plants'],
+['八德樓綠籬','Green walls','八德樓左側綠籬','兩側各有五根竹竿。藤蔓從二樓往三樓攀爬，葉片透過光合作用吸收二氧化碳，將碳儲存在植物體內。','Five bamboo poles support each green wall. Vines climb from the second to the third floor. Leaves take in carbon dioxide during photosynthesis and store carbon as the plants grow.','重新生長|顯示成熟綠籬','Grow again|Full growth'],
+['農藝薈','Xing-De Farm','農藝薈綠屋頂','切換季節，看看有哪些蔬菜和香草。','Change the season to explore vegetables and herbs.','春|夏|秋|冬','Spring|Summer|Fall|Winter'],
+['陶蛙園生態池','Frog Garden Pond','陶蛙園生態池','找找水草之間的小魚。水生植物能為魚提供躲藏的空間。按「觀察水波」看看漣漪如何向外擴散。','Look for fish among the water plants. Plants give fish places to hide. Make ripples and watch the rings spread.','觀察水波|觀察水波','Make ripples|Make ripples'],
+['典禮臺花圃','Stage flower beds','典禮臺左側花圃','看看蝴蝶和蜜蜂在哪朵花上停留。牠們採蜜時，可能把花粉帶到另一朵花，幫助植物授粉。','Watch butterflies and bees visit the flowers. As they collect nectar, they can carry pollen from flower to flower.','蝴蝶|蜜蜂','Butterflies|Bees']
+];
+const seasons=[['萵苣、薄荷','Lettuce & mint'],['番茄、九層塔','Tomatoes & basil'],['蘿蔔、迷迭香','Radishes & rosemary'],['高麗菜、香菜','Cabbage & cilantro']];
+let i=0,mode=0,t=0,water=.25,last=0,raf,paused=false,ripple=-10;
+const art=el('ecoArt'),g=art.getContext('2d'),tau=2*Math.PI,{sin,cos}=Math;
+const ellipse=(x,y,w,h,c,a=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,a,0,tau);g.fill()};
+const rect=(x,y,w,h,c,r=0)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const line=(x,y,X,Y,c,w=2)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()};
+function poly(c,...pts){g.fillStyle=c;g.beginPath();pts.forEach(([x,y])=>g.lineTo(x,y));g.closePath();g.fill()}
+function label(txt,x,y){g.font='bold 17px system-ui';g.textAlign='center';const w=g.measureText(txt).width+26;rect(x-w/2,y-21,w,32,'#143f39ed',15);g.fillStyle='white';g.fillText(txt,x,y+1)}
+function plant(x,y,h,k=0){
+ line(x,y,x,y-h,'#236043',3);
+ for(let a=0;a<6;a++){const d=a%2?1:-1,v=y-h*(.22+a*.13),w=k===2?4:10;ellipse(x+d*13,v,19,w,['#348150','#65a83b','#327859','#7aaf45'][a%4],-.45*d)}
+ if(k===1)for(let a=0;a<3;a++)ellipse(x+14*cos(a*2),y-h*.52+11*sin(a*2),9,10,'#e45031');
+ if(k===3)ellipse(x,y-5,13,16,'#ce4660');
+ if(k===4)for(let a=-1;a<=1;a++)ellipse(x+a*10,y-16,17,20,a?'#6fac51':'#b8d96e',a*.5);
+}
+function bed(x,y,w){rect(x,y,w,35,'#a45636',5);rect(x-4,y-3,w+8,10,'#d78351',4);line(x+5,y+19,x+w-5,y+19,'#8f452d')}
+function sky(){
+ const grad=g.createLinearGradient(0,0,0,280);grad.addColorStop(0,i===2&&!mode||i===0&&mode?'#9eb8c4':'#9bdedc');grad.addColorStop(1,'#fff6d4');rect(0,0,720,330,grad);
+ if(i!==2||mode){ellipse(87,61,46,46,'#fff4ad88');ellipse(87,61,33,33,'#ffce55')}
+ for(let x of [i===0&&mode?85:210,520,644]){x+=10*sin(t*.4+x);for(let a=-1;a<=1;a++)ellipse(x+a*24,58+9*Math.abs(a),29,a?13:24,'#ffffffc9')}
+ ellipse(170,324,420,100,'#8fbe80');ellipse(650,325,380,118,'#66a781');rect(0,262,720,68,'#b9cf87')
+}
+function flow(x,X,y,s){
+ line(x,y,X,y,'#255863',8);
+ for(let j=0;j<7;j++)ellipse(x+((t*s+j/7)%1)*(X-x),y,5,5,'#ffed79');
+}
+function paint(dt=0){
+ g.setTransform(2,0,0,2,0,0);sky();
+ if(i===0){
+ for(let j=0;j<5;j++)line(105+j*7,97,147+j*40,149,mode?'#fffbd65c':'#fff5a3',mode?2:5);
+ for(let x of [122,287])line(x,196,x,272,'#566c75',9);
+ g.save();g.transform(1,0,-.34,1,105,145);rect(0,0,240,99,'#e1eeee',4);for(let a=0;a<8;a++)for(let b=0;b<4;b++)rect(4+a*29,4+b*23,27,21,b%2?'#265784':'#20456d',2);g.restore();
+ flow(318,526,216,mode?.12:.5);rect(488,160,186,102,'#fff7cd');poly('#ae5c3e',[466,164],[580,96],[692,164]);rect(506,181,56,55,mode?'#d2dcb2':'#ffdc57',4);rect(578,183,64,79,'#378576',3);for(let x=485;x<700;x+=46)plant(x,286,43);
+ label(L('太陽能板','Solar panels'),180,305);label(L('農藝薈','Xing-De Farm'),580,305)
+ }else if(i===1){
+ for(let j=0;j<10;j++){const x=(t*(mode?144:59)+j*104)%800-80;line(x,45+j*17,x+49,45+j*17,'#ffffffbf',3)}
+ flow(245,555,263,mode?.55:.17);poly('#f8ffff',[234,273],[245,131],[253,131],[267,273]);
+ for(let a=0;a<3;a++){g.save();g.translate(249,139);g.rotate(a*tau/3+t*(mode?2.9:.82));poly('#f7fffa',[-6,-4],[-13,-41],[0,-120],[7,-43],[5,-3]);poly('#f29956',[-3,-103],[0,-120],[2,-103]);g.restore()}
+ ellipse(249,139,13,13,'#245a65');line(555,264,555,158,'#345658',9);ellipse(555,151,mode?84:48,mode?84:48,'#fff7a77a');rect(526,127,58,60,mode?'#fff571':'#e8e5bb',6);poly('#264e4a',[509,130],[555,98],[601,130]);rect(520,183,70,8,'#264e4a');label(L('屋頂照明','Garden light'),555,308)
+ }else if(i===2){
+ water=Math.max(0,Math.min(1,water+dt*(mode?-.13:.11)));
+ rect(36,146,179,123,'#ffedc6');rect(65,174,88,64,'#6d9eae');poly('#ae5842',[15,147],[120,85],[238,147]);
+ line(219,147,310,147,'#536e78',12);line(310,147,310,179,'#536e78',12);
+ if(!mode){for(let j=0;j<63;j++){let y=(t*125+j*13)%109;line(14+j*3.5,y,11+j*3.5,y+8,'#267da5',2)}flow(220,309,147,.7)}
+ rect(277,164,146,110,'#527780',15);rect(285,172,130,94,'#d3edf0',9);if(water)rect(285,266-water*92,130,92*water,'#3ba2ce',6);
+ line(423,238,492,238,'#567174',10);if(mode&&water){flow(423,492,238,.9);for(let j=0;j<18;j++){let a=(t*1.6+j/18)%1;ellipse(492+149*a,238-218*a*(1-a)+27*a,3,5,'#247dce')}}
+ for(let x=530;x<695;x+=43)plant(x,271,56);bed(498,268,191);label(L('雨撲滿','Rain tank'),351,309)
+ }else if(i===3){
+ rect(0,21,720,278,'#e2cdad');for(let y of [55,175])for(let x=15;x<710;x+=100)rect(x,y,76,67,'#517a79',3);
+ for(let y of [145,268])rect(0,y,720,15,'#fdf2d6');
+ for(const start of [80,458]){
+ for(let j=0;j<5;j++){let x=start+44*j;line(x,40,x,268,'#a87b38',7);for(let y=54;y<268;y+=26)line(x-4,y,x+4,y,'#765828',3);
+ const h=Math.min(212,mode?212:30+t*30)*(1-.13*(j%3));
+ for(let k=0;k<h;k+=4){const u=x+9*sin(k*.072+j);line(u,262-k,x+9*sin((k+4)*.072+j),258-k,'#237041',3);if(k%12===0){const d=k%24?1:-1;ellipse(u+9*d,258-k,14,6,k%36?'#358443':'#85bd3d',-.5*d)}}
+ }bed(start-15,263,205)}
+ for(let j=0;j<4;j++){const a=(t*.34+j*.25)%1;g.globalAlpha=sin(a*Math.PI);label('CO₂',360+(j%2?1:-1)*a*150,220-j*33-a*26)}g.globalAlpha=1;
+ }else if(i===4){
+ for(let b=0;b<2;b++){let x=32+b*350;for(let a=0;a<5;a++){g.save();g.translate(x+39+a*57,245);g.rotate(.045*sin(t*1.9+a));plant(0,0,92+18*sin(a+1),b?[0,0,2,0][mode]:[0,1,3,4][mode]);g.restore()}bed(x,243,300);label(seasons[mode][L(0,1)].split(/、| & /)[b],x+150,308)}
+ }else if(i===5){
+ rect(0,0,720,330,'#448e92');for(let k=0;k<18;k++)ellipse((k*89)%720,20+k*18,90,9,'#83cdb82e');
+ for(let j=0;j<6;j++){let d=j%2?1:-1,x=(t*(30+j*3)+j*134)%860-70;g.save();g.translate(d>0?x:720-x,62+j*37+10*sin(t+j));g.scale(d,1);poly('#ffc263',[-16,0],[-39,11*sin(5*t+j)],[-39,-12]);ellipse(0,0,24,10,j%3?'#ff984c':'#fff4c4');ellipse(13,-3,2,2,'#193847');g.restore()}
+ for(let j=0;j<6;j++){const x=j%2?615:130,y=j%2?87:245,a=(t*.4+j/6)%1;g.strokeStyle='rgba(226,255,247,'+(1-a)+')';g.beginPath();g.ellipse(x,y,120*a,42*a,0,0,tau);g.stroke()}
+ for(let j=0;j<3;j++){let r=(t-ripple-j*.24)*110;if(r>0&&r<290){g.strokeStyle='#dffffa';g.beginPath();g.ellipse(360,165,r,r*.47,0,0,tau);g.stroke()}}
+ for(let j=0;j<10;j++){let x=j<5?35+j*38:512+(j-5)*43,y=(j<5?45:260)+32*sin(j*4+t*.3);ellipse(x,y,36,20,'#216e53');ellipse(x,y-3,34,18,'#6ab258');if(j%3===1)for(let a=0;a<6;a++)ellipse(x+10*cos(a),y+6*sin(a),12,6,'#ffe1eb',a)}
+ }else{
+ for(let j=0;j<12;j++){const x=31+60*j,y=198+36*sin(j*4);plant(x,292,282-y);for(let a=0;a<7;a++){const q=a*tau/7;ellipse(x+17*cos(q),y+17*sin(q),13,9,['#ff7898','#fff9e1','#ffae36'][j%3],q)}ellipse(x,y,10,10,'#98522a')}
+ for(let a=0;a<4;a++){let x=118+159*a+ seventy(t+a),y=118+43*sin(t*1.6+a*4),f=.3+.7*Math.abs(cos(t*7+a));g.save();g.translate(x,y);
+ if(mode===1){for(const d of [-1,1]){ellipse(18*d,0,19*f,22,'#573c62',d*.5);ellipse(17*d,-2,15*f,18,'#ff984b',d*.5);ellipse(12*d,14,12*f,12,'#fa6d65')}ellipse(0,4,3,16,'#3a2c36')}
+ else{ellipse(-6,-12,9,13*f,'#fffefa');ellipse(6,-12,9,13*f,'#def5ff');ellipse(0,0,15,10,'#ffbe28');for(let d of [-6,3,12])ellipse(d,0,3,9,'#47352c')}g.restore()}
+ }
+}
+function seventy(a){return 66*sin(a*.88)}
+function tick(now){if(!dlg.open||paused)return;if(now-last>=32){let dt=Math.min(.08,(now-last)/1000);last=now;t+=dt;paint(dt)}raf=requestAnimationFrame(tick)}
+function run(){cancelAnimationFrame(raf);paint();if(!paused){last=performance.now();raf=requestAnimationFrame(tick)}}
+function button(parent,text,fn,active){const b=document.createElement('button');b.textContent=text;b.onclick=fn;if(active!==undefined)b.setAttribute('aria-pressed',active);parent.append(b);return b}
+function render(){
+ const row=topics[i],lang=L(0,1);
+ el('ecoTitle').textContent=op.textContent=L('🌱 永續校園','🌱 Sustainable Campus');
+ el('ecoClose').ariaLabel=L('關閉','Close');el('ecoLang').textContent=L('English','中文');
+ el('ecoName').textContent='0'+(i+1)+'  /  '+row[lang];art.ariaLabel=row[lang];
+ el('ecoNote').textContent=i===4?L('四季作物為教學示例。','Seasonal examples for learning.'):L('教學示意，非即時量測。','Illustration, not live data.');
+ el('ecoMap').textContent=L('查看校園位置 →','Show on map →');
+ el('ecoDesc').textContent=row[3+lang]+(i===4?' '+seasons[mode][lang]:'');
+ const nav=el('ecoList'),tools=el('ecoTools');nav.replaceChildren();tools.replaceChildren();
+ topics.forEach((r,j)=>{let b=button(nav,r[lang],()=>{i=j;t=0;mode=0;water=.25;ripple=-10;render()},j===i);b.insertAdjacentHTML('afterbegin','<span>0'+(j+1)+'</span>')});
+ row[5+lang].split('|').forEach((v,j)=>{if(i===5&&j)return;button(tools,v,()=>{mode=j;if(i===3)t=0;if(i===5)ripple=t;if(i===2&&j===0&&water>=1)water=.15;if(i===2&&j===1&&water<=0)mode=0;paused=false;render()},i===5?undefined:j===mode)});
+ button(tools,paused?L('▶ 播放','▶ Play'):L('Ⅱ 暫停','Ⅱ Pause'),()=>{paused=!paused;render()});
+ if(dlg.open)run()
+}
+op.onclick=()=>{paused=matchMedia('(prefers-reduced-motion: reduce)').matches;dlg.showModal();render()};
+el('ecoClose').onclick=()=>dlg.close();dlg.onclose=()=>{cancelAnimationFrame(raf);op.focus({preventScroll:true})};
+el('ecoLang').onclick=()=>setCampusLanguage(L('en','zh'));
+el('ecoMap').onclick=()=>{dlg.close();const q=el('roomQuery');q.value=topics[i][2];q.dispatchEvent(new Event('input'));el('roomMatches').firstElementChild?.click();canvas.scrollIntoView({block:'nearest'})};
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render()
+})();
 </script>
 <style>
 header{flex-wrap:wrap;gap:9px}
